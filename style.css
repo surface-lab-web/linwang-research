@@ -234,6 +234,9 @@ a {
 
 .hero-content {
   justify-self: end;
+  /* Lift the text so its center lines up with the carousel image rather than
+     with the image plus its caption row below. */
+  transform: translateY(-40px);
 }
 
 /* Adjust this transform if the homepage carousel needs to move up or down. */
@@ -796,6 +799,10 @@ a {
   }
 
   .hero-content {
+    transform: none;
+  }
+
+  .hero-content {
     justify-self: start;
   }
 
@@ -891,5 +898,28 @@ a {
 @media (max-width: 850px) {
   .record-list.labeled .record-item {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   MEDIA & RECOGNITION: one-line "Featured in" summary above the details
+   ========================================================================== */
+.featured-in {
+  color: var(--gray-500);
+  font-size: 20px;
+  line-height: 1.6;
+  margin-bottom: 56px;
+}
+
+.featured-in strong {
+  color: var(--black);
+  font-weight: 600;
+}
+
+@media (max-width: 850px) {
+  .featured-in {
+    font-size: 18px;
+    margin-bottom: 40px;
   }
 }
