@@ -12,22 +12,15 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
-// Homepage carousel: images are defined in index.html; captions are listed here
-// in the same order as the .carousel-slide elements.
+// Homepage carousel: images and their captions are both defined in index.html.
+// Each .carousel-slide carries its caption in a data-caption attribute.
 const slides = document.querySelectorAll(".carousel-slide");
 const dots = document.querySelectorAll(".dot");
 const caption = document.querySelector(".carousel-caption");
 const prevButton = document.querySelector(".carousel-arrow.prev");
 const nextButton = document.querySelector(".carousel-arrow.next");
 
-const captions = [
-  "Mosquito Inspired Superhydrophobic Nanostructures",
-  "Antireflective Leafhopper Brochosome Particles",
-  "3D-Printed Synthetic Brochosomes",
-  "Springtail, a Water-Repellent Soil Insect",
-  "Springtail Skin Nanostructures",
-  "Cicada Wing Inspired Superhydrophobic Nanostructures"
-];
+const captions = Array.from(slides, (slide) => slide.dataset.caption || slide.alt || "");
 
 let currentSlide = 0;
 
