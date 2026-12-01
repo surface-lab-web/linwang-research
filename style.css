@@ -874,3 +874,20 @@ a {
   }
 
 }
+
+
+/* ==========================================================================
+   TEACHING & MENTORING: two-column version of the Past Research cards
+   ========================================================================== */
+.past-work-grid.two-col {
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 40px;
+  row-gap: 40px;
+}
+
+@media (max-width: 850px) {
+  .past-work-grid.two-col {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+}
