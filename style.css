@@ -877,17 +877,19 @@ a {
 
 
 /* ==========================================================================
-   TEACHING & MENTORING: two-column version of the Past Research cards
+   TEACHING, MENTORING & SERVICE: record list with a wider label column
    ========================================================================== */
-.past-work-grid.two-col {
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 40px;
-  row-gap: 40px;
+.record-list.labeled .record-item {
+  grid-template-columns: 200px 1fr;
+}
+
+.record-list.labeled .record-item > span {
+  color: var(--black);
+  font-weight: 600;
 }
 
 @media (max-width: 850px) {
-  .past-work-grid.two-col {
+  .record-list.labeled .record-item {
     grid-template-columns: 1fr;
-    row-gap: 0;
   }
 }
