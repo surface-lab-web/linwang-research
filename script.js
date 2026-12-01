@@ -36,27 +36,48 @@ function showSlide(index) {
   caption.textContent = captions[currentSlide];
 }
 
+// Auto-advance every 6 seconds. Manual navigation restarts the timer, and the
+// carousel pauses while the pointer is over it. Users who prefer reduced motion
+// get no auto-advance.
+const AUTO_ADVANCE_MS = 6000;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let autoTimer = null;
+
+function startAuto() {
+  if (reduceMotion) return;
+  stopAuto();
+  autoTimer = setInterval(() => showSlide(currentSlide + 1), AUTO_ADVANCE_MS);
+}
+
+function stopAuto() {
+  if (autoTimer) clearInterval(autoTimer);
+  autoTimer = null;
+}
+
 prevButton.addEventListener("click", () => {
   showSlide(currentSlide - 1);
+  startAuto();
 });
 
 nextButton.addEventListener("click", () => {
   showSlide(currentSlide + 1);
+  startAuto();
 });
 
 dots.forEach((dot, index) => {
   dot.addEventListener("click", () => {
     showSlide(index);
+    startAuto();
   });
 });
 
-/*
-Image carousel auto-advance every 10 seconds.
-Uncomment this block if the homepage images should rotate automatically.
-setInterval(() => {
-  showSlide(currentSlide + 1);
-}, 10000);
-*/
+const carousel = document.querySelector(".hero-image");
+if (carousel) {
+  carousel.addEventListener("mouseenter", stopAuto);
+  carousel.addEventListener("mouseleave", startAuto);
+}
+
+startAuto();
 
 // Publications: show or hide the earlier (2012–2014) papers.
 const earlierToggle = document.querySelector(".earlier-toggle");
