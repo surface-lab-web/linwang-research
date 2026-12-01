@@ -23,6 +23,9 @@ const nextButton = document.querySelector(".carousel-arrow.next");
 const captions = [
   "Mosquito Inspired Superhydrophobic Nanostructures",
   "Antireflective Leafhopper Brochosome Particles",
+  "3D-Printed Synthetic Brochosomes",
+  "Springtail, a Water-Repellent Soil Insect",
+  "Springtail Skin Nanostructures",
   "Cicada Wing Inspired Superhydrophobic Nanostructures"
 ];
 
