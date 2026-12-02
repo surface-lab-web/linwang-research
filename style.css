@@ -63,6 +63,12 @@ a {
   margin-bottom: 52px;
 }
 
+/* A section that directly continues the one above it on the same background
+   (e.g., Presentations after Publications): less space above. */
+.section-continued {
+  padding-top: 20px;
+}
+
 .section h2 {
   font-size: clamp(36px, 5vw, 62px);
   line-height: 1;
