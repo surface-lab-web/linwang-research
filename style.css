@@ -956,16 +956,19 @@ a {
    TEACHING, MENTORING & SERVICE: record list with a wider label column
    ========================================================================== */
 .record-list.labeled .record-item {
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
 }
 
 .record-list.labeled .record-item > span {
   color: var(--black);
+  font-size: 17px;
   font-weight: 600;
+  padding-top: 0;
 }
 
 .record-list.labeled .record-item.with-photo {
-  grid-template-columns: 200px 1fr 200px;
+  grid-template-columns: 240px 1fr 200px;
   align-items: start;
 }
 
