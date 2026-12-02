@@ -490,6 +490,11 @@ a {
   align-items: start;
 }
 
+/* Entries without an image (book chapters, patents): number + text only. */
+.publication.no-image {
+  grid-template-columns: 50px 1fr;
+}
+
 /* Temporarily hidden publications. Remove this class in index.html to show them again. */
 .publication-hidden {
   display: none;
@@ -564,6 +569,17 @@ a {
   font-weight: 600;
   color: var(--gray-500);
   border-bottom: 1px solid var(--black);
+}
+
+/* Up-right arrow marks the link as opening the article on the publisher's site. */
+.pub-links a::after {
+  content: "\2197";
+  margin-left: 4px;
+  font-weight: 400;
+}
+
+.pub-links a:hover {
+  color: var(--black);
 }
 
 /* ==========================================================================
@@ -650,6 +666,22 @@ a {
   font-size: 14px;
   text-align: right;
   margin-bottom: 10px;
+}
+
+/* "Selected Publications" heading with the author key on the same line, right-aligned,
+   sitting just above the list's top rule. */
+.pub-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.pub-heading-row .subsection-title,
+.pub-heading-row .pub-key {
+  margin-bottom: 0;
 }
 
 .publication-earlier {
