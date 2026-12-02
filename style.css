@@ -908,9 +908,26 @@ a {
   font-weight: 600;
 }
 
+.record-list.labeled .record-item.with-photo {
+  grid-template-columns: 200px 1fr 200px;
+  align-items: start;
+}
+
+.record-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 @media (max-width: 850px) {
-  .record-list.labeled .record-item {
+  .record-list.labeled .record-item,
+  .record-list.labeled .record-item.with-photo {
     grid-template-columns: 1fr;
+  }
+
+  .record-photo {
+    max-width: 320px;
+    margin-top: 8px;
   }
 }
 
