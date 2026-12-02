@@ -79,16 +79,15 @@ if (carousel) {
 
 startAuto();
 
-// Publications: show or hide the earlier (2012–2014) papers.
-const earlierToggle = document.querySelector(".earlier-toggle");
-const publicationList = document.querySelector(".publication-list");
+// Publications: show or hide the full publication list below the selected ones.
+const fullToggle = document.querySelector(".full-toggle");
+const fullList = document.getElementById("full-publication-list");
 
-if (earlierToggle && publicationList) {
-  earlierToggle.addEventListener("click", () => {
-    const expanded = publicationList.classList.toggle("show-earlier");
-    earlierToggle.setAttribute("aria-expanded", String(expanded));
-    earlierToggle.textContent = expanded
-      ? "Hide earlier publications"
-      : "Show earlier publications (2012–2014)";
+if (fullToggle && fullList) {
+  fullToggle.addEventListener("click", () => {
+    const opening = fullList.hidden;
+    fullList.hidden = !opening;
+    fullToggle.setAttribute("aria-expanded", String(opening));
+    fullToggle.textContent = opening ? "Hide full publication list" : "Show all publications";
   });
 }

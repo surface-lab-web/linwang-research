@@ -661,6 +661,19 @@ a {
   display: grid;
 }
 
+/* Full publication list: collapsed by default, shows every paper (including early ones) when opened. */
+.full-list {
+  margin-top: 24px;
+}
+
+.full-list[hidden] {
+  display: none;
+}
+
+.full-list .publication-earlier {
+  display: grid;
+}
+
 .earlier-toggle {
   display: block;
   margin-top: 24px;
