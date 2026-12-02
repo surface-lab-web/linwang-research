@@ -428,6 +428,24 @@ a {
   margin-bottom: 8px;
 }
 
+/* Dated list (Awards & Honors): year in its own column, optional note on a second line. */
+.cv-dated p {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cv-dated .cv-year {
+  color: var(--gray-500);
+  font-weight: 400;
+}
+
+.cv-dated .cv-note {
+  font-size: 15px;
+  font-style: italic;
+}
+
 /* Icon links under the portrait: Email, Google Scholar, CV. */
 .profile-links {
   list-style: none;
