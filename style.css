@@ -1012,3 +1012,13 @@ a {
     margin-bottom: 40px;
   }
 }
+
+/* Presentations: conference names stay bold italic but in gray, so L. Wang and titles lead. */
+#presentations .journal-name {
+  color: var(--gray-500);
+}
+
+/* Several detail paragraphs in one record item (e.g., Service): a little space between them. */
+.record-detail + .record-detail {
+  margin-top: 12px;
+}
