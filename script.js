@@ -12,6 +12,36 @@ document.querySelectorAll(".nav-links a").forEach(link => {
   });
 });
 
+// Mobile: hide the fixed header while scrolling down, show it again on scroll up.
+// Desktop keeps the header visible. The header never hides while the menu is open.
+const siteHeader = document.querySelector(".site-header");
+const mobileQuery = window.matchMedia("(max-width: 850px)");
+let lastScrollY = Math.max(window.scrollY, 0);
+let scrollTicking = false;
+
+function updateHeaderOnScroll() {
+  const y = Math.max(window.scrollY, 0);
+  const delta = y - lastScrollY;
+  if (!mobileQuery.matches || navLinks.classList.contains("active") || y < 80) {
+    siteHeader.classList.remove("nav-hidden");
+  } else if (delta > 6) {
+    siteHeader.classList.add("nav-hidden");
+  } else if (delta < -6) {
+    siteHeader.classList.remove("nav-hidden");
+  }
+  if (Math.abs(delta) > 6 || y < 80) lastScrollY = y;
+  scrollTicking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(updateHeaderOnScroll);
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+mobileQuery.addEventListener("change", () => siteHeader.classList.remove("nav-hidden"));
+
 // Homepage carousel: images and their captions are both defined in index.html.
 // Each .carousel-slide carries its caption in a data-caption attribute.
 const slides = document.querySelectorAll(".carousel-slide");

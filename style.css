@@ -173,6 +173,21 @@ a {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+/* Mobile: script.js adds .nav-hidden while scrolling down, so the header slides away. */
+.site-header {
+  transition: transform 0.3s ease;
+}
+
+.site-header.nav-hidden {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}
+
 .nav {
   max-width: var(--max-width);
   margin: 0 auto;
