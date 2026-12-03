@@ -443,11 +443,6 @@ a {
   margin-bottom: 8px;
 }
 
-/* Degree and job titles: a light semibold, not full bold. */
-.cv-lines strong {
-  font-weight: 600;
-}
-
 /* Dated list (Awards & Honors): year in its own column, optional note on a second line. */
 .cv-dated p {
   display: grid;
