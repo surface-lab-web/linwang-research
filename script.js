@@ -107,6 +107,40 @@ if (carousel) {
   carousel.addEventListener("mouseleave", startAuto);
 }
 
+// Touch: swipe left or right on the image to change slides (phones and tablets).
+// Mostly vertical gestures are left alone so the page still scrolls normally.
+const swipeArea = document.querySelector(".hero-carousel");
+if (swipeArea) {
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchActive = false;
+
+  swipeArea.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+    touchActive = true;
+    stopAuto();
+  }, { passive: true });
+
+  swipeArea.addEventListener("touchend", (event) => {
+    if (!touchActive) return;
+    touchActive = false;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - touchStartX;
+    const dy = touch.clientY - touchStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showSlide(currentSlide + (dx < 0 ? 1 : -1));
+    }
+    startAuto();
+  }, { passive: true });
+
+  swipeArea.addEventListener("touchcancel", () => {
+    touchActive = false;
+    startAuto();
+  }, { passive: true });
+}
+
 startAuto();
 
 // Publications: show or hide the full publication list below the selected ones.

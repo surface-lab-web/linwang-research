@@ -665,7 +665,7 @@ a {
   grid-row: span 3;
   row-gap: 0;
   padding-top: 22px;
-  border-top: 1px solid var(--black);
+  border-top: 1px solid var(--gray-200);
 }
 
 .past-work h4 {
@@ -1036,4 +1036,9 @@ a {
 /* Several detail paragraphs in one record item (e.g., Service): a little space between them. */
 .record-detail + .record-detail {
   margin-top: 12px;
+}
+
+/* Carousel: let the browser handle vertical scrolling; horizontal swipes change slides (script.js). */
+.hero-carousel {
+  touch-action: pan-y;
 }
