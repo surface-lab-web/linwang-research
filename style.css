@@ -1088,3 +1088,8 @@ a {
 .pub-note a:hover {
   border-color: var(--black);
 }
+
+/* Avoid a single word alone on the last line of a paragraph */
+p, li {
+  text-wrap: pretty;
+}
