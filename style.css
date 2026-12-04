@@ -1078,3 +1078,13 @@ a {
   font-weight: 500;
   color: var(--black);
 }
+
+/* Press and highlight links inside publication notes: same text style, a light underline shows they can be clicked. */
+.pub-note a {
+  border-bottom: 1px solid var(--gray-200);
+  transition: border-color 0.2s ease;
+}
+
+.pub-note a:hover {
+  border-color: var(--black);
+}
