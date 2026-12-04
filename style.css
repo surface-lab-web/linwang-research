@@ -292,25 +292,31 @@ a {
   width: 100%;
   max-width: 100%;
   aspect-ratio: 5 / 4;
-  border-radius: 0;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--black);
 }
 
-/* Slides sit side by side: the active one in view, the rest off to the right.
-   script.js slides them in and out horizontally. */
+/* Slides cross-fade by default. A swipe on touch screens slides them
+   horizontally instead (script.js sets that motion inline for the swipe only). */
 .carousel-slide {
+  /* Each image is shown at its own aspect ratio, as large as fits, centered in
+     the black box. Sizing the element to the picture (instead of filling the
+     box with object-fit) lets the rounded corners follow the picture itself. */
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform: translateX(100%);
-  transition: transform 0.5s ease;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.45s ease;
 }
 
 .carousel-slide.active {
-  transform: translateX(0);
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -954,8 +960,14 @@ a {
     grid-template-columns: 1fr;
   }
 
+  /* Stacked cards: drop the shared-row subgrid and space them with padding,
+     so the line above each card always sits well clear of the text before it
+     (also in Safari, which handled the old margin inconsistently). */
   .past-work {
-    margin-bottom: 34px;
+    display: block;
+    grid-row: auto;
+    margin-bottom: 0;
+    padding-bottom: 40px;
   }
 
   .title-break {

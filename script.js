@@ -55,24 +55,61 @@ const captions = Array.from(slides, (slide) => slide.dataset.caption || slide.al
 let currentSlide = 0;
 
 // Shows one slide, updates the active dot, and replaces the caption text.
-// The new slide slides in from the right (dir = 1) or the left (dir = -1)
-// while the old one slides out the other way.
-function showSlide(index, dir) {
+// Default motion is a cross-fade (auto-advance, arrows, dots). When the change
+// comes from a swipe, pass slide = true and a direction (1 = next, -1 = previous):
+// the new image then slides in from that side and the old one slides out.
+const SLIDE_MS = 450;
+const swipeBox = document.querySelector(".hero-carousel");
+let slideCleanup = null;
+
+function clearInline(slide) {
+  slide.style.transition = "";
+  slide.style.transform = "";
+  slide.style.opacity = "";
+}
+
+function showSlide(index, slide = false, dir = 1) {
   const next = (index + slides.length) % slides.length;
   if (next === currentSlide) return;
-  if (dir === undefined) dir = index > currentSlide ? 1 : -1;
 
   const outgoing = slides[currentSlide];
   const incoming = slides[next];
 
-  // Put the incoming slide just off screen on the correct side, without animating.
-  incoming.style.transition = "none";
-  incoming.style.transform = `translateX(${dir * 100}%)`;
-  void incoming.offsetWidth;
-  incoming.style.transition = "";
+  // Finish any swipe still in progress before starting the next change.
+  if (slideCleanup) {
+    clearTimeout(slideCleanup);
+    slideCleanup = null;
+    slides.forEach(clearInline);
+  }
 
-  incoming.style.transform = "translateX(0)";
-  outgoing.style.transform = `translateX(${-dir * 100}%)`;
+  if (slide && !reduceMotion) {
+    const motion = `transform ${SLIDE_MS}ms ease`;
+    // Move by the full box width (images can be narrower than the box).
+    const shift = swipeBox ? swipeBox.clientWidth : incoming.clientWidth;
+    // Place the incoming image just off screen on the swipe side, fully visible.
+    incoming.style.transition = "none";
+    incoming.style.opacity = "1";
+    incoming.style.transform = `translateX(${dir * shift}px)`;
+    outgoing.style.transition = "none";
+    outgoing.style.opacity = "1";
+    void incoming.offsetWidth;
+
+    incoming.style.transition = motion;
+    outgoing.style.transition = motion;
+    incoming.style.transform = "translateX(0)";
+    outgoing.style.transform = `translateX(${-dir * shift}px)`;
+
+    // Afterwards hand control back to the normal fade styles.
+    slideCleanup = setTimeout(() => {
+      outgoing.style.transition = "none";
+      clearInline(incoming);
+      outgoing.style.opacity = "";
+      outgoing.style.transform = "";
+      void outgoing.offsetWidth;
+      outgoing.style.transition = "";
+      slideCleanup = null;
+    }, SLIDE_MS + 30);
+  }
 
   outgoing.classList.remove("active");
   dots[currentSlide].classList.remove("active");
@@ -92,7 +129,7 @@ let autoTimer = null;
 function startAuto() {
   if (reduceMotion) return;
   stopAuto();
-  autoTimer = setInterval(() => showSlide(currentSlide + 1, 1), AUTO_ADVANCE_MS);
+  autoTimer = setInterval(() => showSlide(currentSlide + 1), AUTO_ADVANCE_MS);
 }
 
 function stopAuto() {
@@ -101,12 +138,12 @@ function stopAuto() {
 }
 
 prevButton.addEventListener("click", () => {
-  showSlide(currentSlide - 1, -1);
+  showSlide(currentSlide - 1);
   startAuto();
 });
 
 nextButton.addEventListener("click", () => {
-  showSlide(currentSlide + 1, 1);
+  showSlide(currentSlide + 1);
   startAuto();
 });
 
@@ -146,7 +183,7 @@ if (swipeArea) {
     const dx = touch.clientX - touchStartX;
     const dy = touch.clientY - touchStartY;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      showSlide(currentSlide + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      showSlide(currentSlide + (dx < 0 ? 1 : -1), true, dx < 0 ? 1 : -1);
     }
     startAuto();
   }, { passive: true });
