@@ -55,13 +55,29 @@ const captions = Array.from(slides, (slide) => slide.dataset.caption || slide.al
 let currentSlide = 0;
 
 // Shows one slide, updates the active dot, and replaces the caption text.
-function showSlide(index) {
-  slides[currentSlide].classList.remove("active");
+// The new slide slides in from the right (dir = 1) or the left (dir = -1)
+// while the old one slides out the other way.
+function showSlide(index, dir) {
+  const next = (index + slides.length) % slides.length;
+  if (next === currentSlide) return;
+  if (dir === undefined) dir = index > currentSlide ? 1 : -1;
+
+  const outgoing = slides[currentSlide];
+  const incoming = slides[next];
+
+  // Put the incoming slide just off screen on the correct side, without animating.
+  incoming.style.transition = "none";
+  incoming.style.transform = `translateX(${dir * 100}%)`;
+  void incoming.offsetWidth;
+  incoming.style.transition = "";
+
+  incoming.style.transform = "translateX(0)";
+  outgoing.style.transform = `translateX(${-dir * 100}%)`;
+
+  outgoing.classList.remove("active");
   dots[currentSlide].classList.remove("active");
-
-  currentSlide = (index + slides.length) % slides.length;
-
-  slides[currentSlide].classList.add("active");
+  currentSlide = next;
+  incoming.classList.add("active");
   dots[currentSlide].classList.add("active");
   caption.textContent = captions[currentSlide];
 }
@@ -76,7 +92,7 @@ let autoTimer = null;
 function startAuto() {
   if (reduceMotion) return;
   stopAuto();
-  autoTimer = setInterval(() => showSlide(currentSlide + 1), AUTO_ADVANCE_MS);
+  autoTimer = setInterval(() => showSlide(currentSlide + 1, 1), AUTO_ADVANCE_MS);
 }
 
 function stopAuto() {
@@ -85,12 +101,12 @@ function stopAuto() {
 }
 
 prevButton.addEventListener("click", () => {
-  showSlide(currentSlide - 1);
+  showSlide(currentSlide - 1, -1);
   startAuto();
 });
 
 nextButton.addEventListener("click", () => {
-  showSlide(currentSlide + 1);
+  showSlide(currentSlide + 1, 1);
   startAuto();
 });
 
@@ -130,7 +146,7 @@ if (swipeArea) {
     const dx = touch.clientX - touchStartX;
     const dy = touch.clientY - touchStartY;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      showSlide(currentSlide + (dx < 0 ? 1 : -1));
+      showSlide(currentSlide + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }
     startAuto();
   }, { passive: true });

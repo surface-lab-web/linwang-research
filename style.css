@@ -297,18 +297,26 @@ a {
   background: var(--black);
 }
 
+/* Slides sit side by side: the active one in view, the rest off to the right.
+   script.js slides them in and out horizontally. */
 .carousel-slide {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  opacity: 0;
-  transition: opacity 0.45s ease;
+  transform: translateX(100%);
+  transition: transform 0.5s ease;
 }
 
 .carousel-slide.active {
-  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide {
+    transition: none;
+  }
 }
 
 .carousel-footer {
@@ -1041,4 +1049,16 @@ a {
 /* Carousel: let the browser handle vertical scrolling; horizontal swipes change slides (script.js). */
 .hero-carousel {
   touch-action: pan-y;
+}
+
+/* Book titles in Book Chapters: italic and gray, like conference names in Presentations. */
+.book-list .journal-name {
+  color: var(--gray-500);
+}
+
+/* Proposed course title in Teaching Interests: italic and dark, to stand out. */
+.course-name {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--black);
 }
