@@ -168,9 +168,16 @@ a {
   top: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(5, 5, 5, 0.88);
-  backdrop-filter: blur(18px);
+  background: var(--black);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Desktop: slimmer header bar. Mobile keeps the original 18px padding. */
+@media (min-width: 851px) {
+  .nav {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
 }
 
 /* Mobile: script.js adds .nav-hidden while scrolling down, so the header slides away. */
