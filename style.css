@@ -668,6 +668,20 @@ a {
   display: block;
 }
 
+/* Future figure sits directly above its intro paragraph, so use half the usual gap. */
+.research-figure-future {
+  margin-bottom: 24px;
+}
+
+/* Past Research figure has larger type than the Future figure,
+   so show it slightly narrower on desktop to match their text sizes. */
+@media (min-width: 851px) {
+  .research-figure-past img {
+    width: 88%;
+    margin: 0 auto;
+  }
+}
+
 /* ==========================================================================
    RESEARCH / Selected past work
    ========================================================================== */
