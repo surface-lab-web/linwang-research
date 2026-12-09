@@ -715,6 +715,32 @@ a {
   line-height: 1.65;
 }
 
+/* Card colors match the rows (past) and panels (future) of the research figures. */
+.past-work.c-light   { --card-color: #a86818; }
+.past-work.c-liquids { --card-color: #206888; }
+.past-work.c-solids  { --card-color: #587848; }
+.past-work.c-optics  { --card-color: #985c10; }
+.past-work.c-robust  { --card-color: #583888; }
+.past-work.c-ai      { --card-color: #203858; }
+
+.past-work[class*="c-"] {
+  border-top: 3px solid var(--card-color);
+}
+
+.future-grid .past-work h4 {
+  color: var(--card-color);
+}
+
+.past-work .card-tag {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--card-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .past-work .past-work-venue {
   padding-top: 16px;
   color: var(--black);
