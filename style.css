@@ -248,7 +248,7 @@ a {
   padding-left: max(24px, calc((100% - var(--max-width)) / 2 + 24px));
   padding-right: max(24px, calc((100% - var(--max-width)) / 2 + 24px));
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
   gap: 32px;
   background: var(--black);
@@ -275,8 +275,13 @@ a {
   transform: translateY(0);
 }
 
+/* Slightly tighter label spacing so it stays on one line in the hero text column. */
+.hero .eyebrow {
+  letter-spacing: 0.1em;
+}
+
 .hero h1 {
-  font-size: clamp(40px, 5vw, 64px);
+  font-size: clamp(40px, 5vw, 56px);
   line-height: 0.98;
   letter-spacing: -0.065em;
   margin-bottom: 28px;
