@@ -272,7 +272,7 @@ a {
 
 /* Adjust this transform if the homepage carousel needs to move up or down. */
 .hero-image {
-  transform: translateY(20px);
+  transform: translateY(12px);
 }
 
 /* Slightly tighter label spacing so it stays on one line in the hero text column. */
