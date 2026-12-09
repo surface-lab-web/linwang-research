@@ -244,8 +244,11 @@ a {
   width: 100%;
   max-width: none;
   padding: 140px 24px 80px;
+  /* Line the hero text up with the navigation and the sections below. */
+  padding-left: max(24px, calc((100% - var(--max-width)) / 2 + 24px));
+  padding-right: max(24px, calc((100% - var(--max-width)) / 2 + 24px));
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: 32px;
   background: var(--black);
@@ -261,7 +264,7 @@ a {
 }
 
 .hero-content {
-  justify-self: end;
+  justify-self: start;
   /* Lift the text so its center lines up with the carousel image rather than
      with the image plus its caption row below. */
   transform: translateY(-40px);
