@@ -735,10 +735,6 @@ a {
   border-top: 2px solid var(--card-color);
 }
 
-.future-grid .past-work h4 {
-  color: var(--card-color);
-}
-
 .past-work .card-tag {
   display: block;
   margin-bottom: 6px;
