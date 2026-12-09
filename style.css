@@ -724,7 +724,7 @@ a {
 .past-work.c-ai      { --card-color: #203858; }
 
 .past-work[class*="c-"] {
-  border-top: 3px solid var(--card-color);
+  border-top: 2px solid var(--card-color);
 }
 
 .future-grid .past-work h4 {
